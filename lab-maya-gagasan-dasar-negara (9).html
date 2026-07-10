@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sidang Gagasan — Media Pembelajaran Interaktif (MPI) Dasar Negara</title>
+<!--
+  PAKET OFFLINE — tidak ada aset yang dimuat dari internet.
+  Font, ikon, dan skrip interaktif seluruhnya lokal (system font + inline SVG + inline JS).
+  Jika menambahkan video/audio, letakkan berkasnya di folder ./assets/ di samping file HTML ini
+  (lihat komentar di bagian <section id="video">) — cukup salin seluruh folder untuk dipakai tanpa internet.
+-->
+<style>
+  :root{
+    --bg:#F2E8D2;
+    --bg-alt:#E9DCB9;
+    --paper-line:#C9B98A;
+    --ink:#2A2114;
+    --ink-soft:#5B4E39;
+    --maroon:#7C2C29;
+    --maroon-deep:#5A1F1D;
+    --gold:#A9782E;
+    --gold-soft:#D8B968;
+    --navy:#1F3A3D;
+    --cream-card:#FBF6E9;
+    --shadow:0 10px 30px rgba(42,33,20,0.18);
+    --radius:4px;
+    --disp:Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', 'Noto Serif', serif;
+    --body:Georgia, 'Palatino Linotype', 'Book Antiqua', 'Noto Serif', serif;
+    --mono:'Courier New', ui-monospace, Menlo, Consolas, 'Noto Sans Mono', monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth; font-size:17px;}
+  body{
+    margin:0;
+    background:var(--bg);
+    background-image:
+      linear-gradient(var(--paper-line) 1px, transparent 1px);
+    background-size: 100% 42px;
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--gold-soft); color:var(--ink);}
+  a{color:var(--maroon);}
+  h1,h2,h3{font-family:var(--disp); margin:0 0 .4em 0; letter-spacing:.01em;}
+  h2{font-size:clamp(1.5rem, 3.4vw, 2.1rem);}
+  h3{font-size:clamp(1.05rem, 2.4vw, 1.3rem);}
+  p{max-width:68ch;}
+  img,svg,iframe{max-width:100%;}
+  .eyebrow{
+    font-family:var(--mono); font-size:.8rem; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--maroon); display:flex; align-items:center; gap:.6em; margin-bottom:.8em;
+  }
+  .eyebrow::before{content:""; width:24px; height:1px; background:var(--maroon); display:inline-block;}
+  section{
+    max-width:960px; margin:0 auto; padding:96px 28px;
+    border-bottom:1px solid var(--paper-line);
+  }
+  section:last-of-type{border-bottom:none;}
+  .btn{
+    font-family:var(--mono); font-size:.82rem; letter-spacing:.06em; text-transform:uppercase;
+    background:var(--maroon); color:var(--cream-card); border:none; padding:14px 26px;
+    border-radius:var(--radius); cursor:pointer; display:inline-flex; align-items:center; gap:.6em;
+    transition:transform .15s ease, background .2s ease; text-decoration:none;
+  }
+  .btn:hover{background:var(--maroon-deep); transform:translateY(-2px);}
+  .btn.ghost{background:transparent; color:var(--maroon); border:1.5px solid var(--maroon);}
+  .btn.ghost:hover{background:var(--maroon); color:var(--cream-card);}
+  .btn:focus-visible, a:focus-visible, button:focus-visible, [tabindex]:focus-visible{
+    outline:3px solid var(--gold); outline-offset:2px;
+  }
+
+  /* ===== NAV ===== */
+  #topnav{
+    position:sticky; top:0; z-index:50; background:rgba(242,232,210,.92);
+    backdrop-filter:blur(6px); border-bottom:1px solid var(--paper-line);
+  }
+  #topnav .wrap{max-width:960px; margin:0 auto; padding:14px 28px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;}
+  #topnav .brand{font-family:var(--disp); font-weight:700; font-size:1.05rem; color:var(--maroon-deep);}
+  #topnav .stamp{font-family:var(--mono); font-size:.76rem; color:var(--ink-soft);}
+  #topnav nav{display:flex; gap:4px; flex-wrap:wrap;}
+  #topnav nav a{
+    font-family:var(--mono); font-size:.78rem; text-transform:uppercase; letter-spacing:.05em;
+    text-decoration:none; color:var(--ink-soft); padding:6px 9px; border-radius:3px;
+  }
+  #topnav nav a:hover{color:var(--maroon); background:var(--bg-alt);}
+
+  /* ===== COVER ===== */
+  #cover{
+    min-height:92vh; display:flex; flex-direction:column; justify-content:center;
+    position:relative; padding-top:64px; padding-bottom:64px; overflow:hidden;
+  }
+  #cover .seal{
+    position:absolute; right:-40px; top:-40px; width:260px; height:260px; opacity:.08;
+  }
+  #cover .kicker{font-family:var(--mono); font-size:.85rem; letter-spacing:.2em; text-transform:uppercase; color:var(--maroon); margin-bottom:18px;}
+  #cover h1{font-size:clamp(2.4rem, 5.6vw, 4.2rem); font-weight:900; max-width:780px; color:var(--ink);}
+  #cover .sub{font-size:1.15rem; color:var(--ink-soft); max-width:600px; margin:20px 0 36px;}
+  #cover .dateline{display:flex; gap:28px; flex-wrap:wrap; margin-top:44px;}
+  #cover .dateline div{font-family:var(--mono); font-size:.8rem; color:var(--ink-soft); border-left:2px solid var(--gold); padding-left:10px;}
+  #cover .dateline b{display:block; font-family:var(--disp); font-size:1rem; color:var(--ink); font-weight:600;}
+
+  /* ===== MENU (agenda sidang) ===== */
+  .agenda{list-style:none; margin:34px 0 0; padding:0; border-top:1px solid var(--paper-line);}
+  .agenda li{border-bottom:1px solid var(--paper-line);}
+  .agenda a{
+    display:flex; align-items:center; gap:20px; padding:18px 6px; text-decoration:none; color:var(--ink);
+  }
+  .agenda a:hover{background:var(--bg-alt);}
+  .agenda .no{font-family:var(--mono); color:var(--maroon); font-size:.85rem; width:34px; flex:none;}
+  .agenda .txt b{font-family:var(--disp); font-weight:600; font-size:1.08rem; display:block;}
+  .agenda .txt span{font-size:.95rem; color:var(--ink-soft);}
+  .agenda .go{margin-left:auto; font-family:var(--mono); font-size:.82rem; color:var(--gold);}
+
+  /* ===== PETUNJUK ===== */
+  .steps{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:18px; margin-top:32px;}
+  .steps .card{background:var(--cream-card); border:1px solid var(--paper-line); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow);}
+  .steps .card .num{font-family:var(--mono); color:var(--gold); font-size:.9rem;}
+  .steps .card h3{font-size:1.05rem; margin-top:8px;}
+  .steps .card p{font-size:1rem; color:var(--ink-soft); margin:6px 0 0;}
+  .offline-note{
+    margin-top:26px; background:var(--navy); color:var(--cream-card); border-radius:var(--radius);
+    padding:18px 22px; font-size:.9rem; line-height:1.6;
+  }
+  .offline-note code{background:rgba(255,255,255,.14); padding:1px 6px; border-radius:3px; font-family:var(--mono); font-size:.85em;}
+
+  /* ===== TUJUAN ===== */
+  .obj-list{margin-top:22px; display:flex; flex-direction:column; gap:14px;}
+  .obj-list .row{display:flex; gap:18px; align-items:flex-start; background:var(--cream-card); border:1px solid var(--paper-line); padding:18px 20px; border-radius:var(--radius);}
+  .obj-list .tag{font-family:var(--mono); font-size:.76rem; font-weight:600; text-transform:uppercase; color:#fff; background:var(--navy); padding:5px 10px; border-radius:3px; flex:none;}
+  .obj-list .row-body{flex:1;}
+  .obj-list p{margin:0; font-size:1.02rem;}
+  .indikator{
+    margin-top:10px; font-family:var(--mono); font-size:.82rem; color:var(--maroon-deep);
+    background:var(--bg-alt); display:inline-block; padding:6px 10px; border-radius:3px; border:1px solid var(--gold-soft);
+  }
+  .cp-box{
+    margin-top:22px; background:var(--navy); color:var(--cream-card); border-radius:var(--radius);
+    padding:20px 24px;
+  }
+  .cp-label{font-family:var(--mono); font-size:.78rem; text-transform:uppercase; letter-spacing:.06em; color:var(--gold-soft);}
+  .cp-box p{margin:10px 0 0; font-size:1rem; line-height:1.6; max-width:none;}
+  .cp-box .cp-note{font-size:.85rem; color:#C9D6D2; font-style:italic; margin-top:10px;}
+  .cp-box .cp-source{font-size:.82rem; color:#A9BDB8; margin-top:12px; padding-top:12px; border-top:1px solid rgba(255,255,255,.15);}
+  .tp-lead{margin-top:22px; font-size:1rem; color:var(--ink-soft);}
+
+  /* ===== MATERI: sidang meja ===== */
+  #materi .intro{max-width:680px;}
+  .sidang-meja{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:20px; margin-top:40px;}
+  .kursi{
+    perspective:1200px; height:290px; cursor:pointer;
+  }
+  .kursi-inner{
+    position:relative; width:100%; height:100%; transition:transform .6s cubic-bezier(.2,.8,.2,1); transform-style:preserve-3d;
+  }
+  .kursi.flip .kursi-inner{transform:rotateY(180deg);}
+  .kursi-face{
+    position:absolute; inset:0; backface-visibility:hidden; border-radius:var(--radius);
+    border:1px solid var(--paper-line); padding:22px; display:flex; flex-direction:column;
+  }
+  .kursi-front{background:var(--cream-card); box-shadow:var(--shadow); align-items:flex-start; justify-content:space-between;}
+  .kursi-front .tanggal{font-family:var(--mono); font-size:.8rem; color:var(--gold); background:var(--bg); padding:4px 8px; border-radius:3px; border:1px solid var(--gold-soft);}
+  .kursi-front .mic{width:46px; height:46px; margin-top:14px;}
+  .kursi-front h3{font-size:1.25rem; margin-top:14px;}
+  .kursi-front .hint{font-family:var(--mono); font-size:.76rem; color:var(--ink-soft); margin-top:auto;}
+  .kursi-back{background:var(--maroon-deep); color:var(--cream-card); transform:rotateY(180deg); overflow-y:auto;}
+  .kursi-back h4{font-family:var(--mono); font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; color:var(--gold-soft); margin:0 0 8px;}
+  .kursi-back ul{margin:0; padding-left:18px; font-size:.94rem; line-height:1.55;}
+  .kursi-back li{margin-bottom:5px;}
+
+  .piagam{
+    margin-top:0; background:var(--bg-alt); border:1px dashed var(--gold); border-radius:var(--radius); padding:26px 28px;
+  }
+  .piagam .eyebrow{margin-bottom:10px;}
+  .piagam p{font-size:.96rem; margin:8px 0;}
+  .piagam-list{margin:14px 0 0; padding-left:20px; font-size:1rem; line-height:1.7;}
+  .piagam-list li{margin-bottom:8px;}
+
+  /* ---- sub-navigation ---- */
+  .subnav{
+    display:flex; flex-wrap:wrap; gap:8px; margin:28px 0 46px; padding:16px; background:var(--bg-alt);
+    border-radius:var(--radius); border:1px solid var(--paper-line);
+  }
+  .subnav a{
+    font-family:var(--mono); font-size:.8rem; text-decoration:none; color:var(--maroon-deep);
+    background:var(--cream-card); border:1px solid var(--gold-soft); padding:8px 12px; border-radius:20px;
+  }
+  .subnav a:hover{background:var(--gold-soft); color:var(--ink);}
+
+  .subtopic{margin-bottom:56px; scroll-margin-top:90px;}
+  .subtopic:last-child{margin-bottom:0;}
+  .sub-head{display:flex; align-items:baseline; gap:12px; margin-bottom:18px;}
+  .sub-no{font-family:var(--mono); font-size:.85rem; color:var(--gold); border:1px solid var(--gold-soft); padding:3px 8px; border-radius:3px; flex:none;}
+  .sub-head h3{font-size:clamp(1.15rem,2.6vw,1.4rem); margin:0;}
+
+  .brief-list{margin:0; padding-left:20px; font-size:1.02rem; line-height:1.7;}
+  .brief-list li{margin-bottom:8px;}
+
+  .concept-card{
+    display:flex; gap:22px; align-items:flex-start; background:var(--cream-card); border:1px solid var(--paper-line);
+    border-radius:var(--radius); padding:22px 26px; box-shadow:var(--shadow);
+  }
+  .concept-icon{width:52px; height:52px; flex:none;}
+  .concept-card ul{margin:0; padding-left:20px; font-size:1.02rem; line-height:1.7;}
+  .concept-card li{margin-bottom:8px;}
+
+  .mini-timeline{
+    display:flex; position:relative; justify-content:space-between; margin-top:28px; padding-top:8px;
+  }
+  .tl-track{position:absolute; top:14px; left:0; right:0; height:2px; background:var(--paper-line);}
+  .tl-pt{position:relative; display:flex; flex-direction:column; align-items:center; gap:4px; flex:1; text-align:center;}
+  .tl-dot{width:12px; height:12px; border-radius:50%; background:var(--maroon); border:2px solid var(--cream-card); box-shadow:0 0 0 1px var(--maroon);}
+  .tl-dot.gold{background:var(--gold); box-shadow:0 0 0 1px var(--gold);}
+  .tl-pt b{font-family:var(--mono); font-size:.78rem; margin-top:6px;}
+  .tl-pt span{font-size:.78rem; color:var(--ink-soft);}
+
+  .compare-wrap{margin-top:34px;}
+  .compare-table{border:1px solid var(--paper-line); border-radius:var(--radius); overflow:hidden; background:var(--cream-card);}
+  .ct-row{display:grid; grid-template-columns:repeat(3,1fr);}
+  .ct-row div{padding:12px 14px; font-size:.92rem; border-bottom:1px solid var(--paper-line); border-right:1px solid var(--paper-line);}
+  .ct-row div:last-child{border-right:none;}
+  .ct-row:last-child div{border-bottom:none;}
+  .ct-head div{font-family:var(--mono); font-size:.8rem; text-transform:uppercase; background:var(--navy); color:var(--cream-card); font-weight:600;}
+  .compare-note{font-size:.9rem; color:var(--ink-soft); margin-top:12px;}
+
+  .before-after{display:flex; align-items:center; gap:14px; margin-top:20px; flex-wrap:wrap;}
+  .ba-box{flex:1; min-width:200px; background:var(--cream-card); border:1px solid var(--paper-line); border-radius:var(--radius); padding:14px 16px; font-size:.94rem;}
+  .ba-box.ba-final{border-color:var(--gold); background:#FBF0DA;}
+  .ba-label{display:block; font-family:var(--mono); font-size:.72rem; text-transform:uppercase; color:var(--maroon); margin-bottom:6px;}
+  .ba-arrow{font-family:var(--mono); font-size:1.3rem; color:var(--gold); flex:none;}
+
+  .recap-box{
+    background:var(--navy); color:var(--cream-card); border-radius:var(--radius); padding:26px 28px;
+  }
+  .recap-box ul{margin:0 0 20px; padding-left:20px; font-size:1rem; line-height:1.7;}
+  .recap-box li{margin-bottom:8px;}
+  .recap-box .btn.ghost{color:var(--gold-soft); border-color:var(--gold-soft);}
+  .recap-box .btn.ghost:hover{background:var(--gold-soft); color:var(--navy);}
+
+  /* ===== VIDEO ===== */
+  .video-wrap{margin-top:30px; background:var(--ink); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); position:relative; aspect-ratio:16/9;}
+  .video-wrap iframe, .video-wrap video{width:100%; height:100%; border:0; display:block; background:var(--ink); object-fit:cover;}
+  .video-fallback{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center;
+    color:var(--bg); font-family:var(--body); font-size:.9rem; padding:24px;
+  }
+  .video-cap{font-family:var(--mono); font-size:.85rem; color:var(--ink-soft); margin-top:12px;}
+  .edit-note{font-size:.94rem; color:var(--ink-soft); background:var(--bg-alt); border-left:3px solid var(--gold); padding:14px 18px 14px 34px; margin-top:14px; border-radius:0 3px 3px 0; line-height:1.6;}
+  .edit-note li{margin-bottom:5px;}
+  .edit-note li:last-child{margin-bottom:0;}
+
+  /* ===== AKTIVITAS: mencocokkan ===== */
+  .match-wrap{display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-top:34px;}
+  @media(max-width:640px){.match-wrap{grid-template-columns:1fr;}}
+  .match-col h4{font-family:var(--mono); font-size:.8rem; text-transform:uppercase; letter-spacing:.08em; color:var(--maroon); margin-bottom:14px;}
+
+  /* ---- level blocks ---- */
+  .level-block{margin-top:38px; padding-top:34px; border-top:1px solid var(--paper-line);}
+  .level-block:first-of-type{margin-top:30px; padding-top:0; border-top:none;}
+  .level-head{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:10px;}
+  .level-tag{font-family:var(--mono); font-size:.76rem; text-transform:uppercase; color:#fff; padding:5px 11px; border-radius:20px;}
+  .level-tag.l1{background:#3E6B4F;}
+  .level-tag.l2{background:var(--gold);}
+  .level-tag.l3{background:var(--maroon);}
+  .level-tp{font-family:var(--mono); font-size:.76rem; color:var(--ink-soft);}
+
+  /* ---- isian ---- */
+  .isian-list{margin-top:20px; display:flex; flex-direction:column; gap:14px;}
+  .isian-row{display:flex; align-items:center; gap:12px; flex-wrap:wrap; background:var(--cream-card); border:1px solid var(--paper-line); border-radius:var(--radius); padding:14px 16px;}
+  .isian-row label{font-size:1rem;}
+  .isian-input{
+    font-family:var(--body); font-size:1rem; padding:5px 8px; border:1.5px solid var(--paper-line); border-radius:3px;
+    background:var(--bg); color:var(--ink); margin:0 4px;
+  }
+  .isian-input:focus{border-color:var(--gold); outline:none;}
+  .isian-row.correct{border-color:#3E6B4F; background:#E4EEE4;}
+  .isian-row.wrong{border-color:var(--maroon); background:#F4DEDC;}
+  .isian-fb{font-family:var(--mono); font-size:.85rem;}
+  #isian-status{margin-top:14px; font-family:var(--mono); font-size:.9rem; color:var(--ink-soft);}
+
+  /* ---- studi kasus ---- */
+  .case-box{background:var(--bg-alt); border-left:3px solid var(--gold); padding:16px 20px; border-radius:0 3px 3px 0; margin-top:18px;}
+  .case-box p{margin:6px 0; font-size:1rem;}
+  #case-options{margin-top:16px;}
+  .case-opt{cursor:pointer;}
+  .case-fb{margin-top:12px; font-size:.95rem; font-family:var(--mono); display:none; padding:10px 14px; border-radius:3px;}
+  .case-fb.show.ok{display:block; background:#E4EEE4; color:#2C4A38;}
+  .case-fb.show.no{display:block; background:#F4DEDC; color:var(--maroon-deep);}
+
+  /* ---- recap card ---- */
+  .recap-card{
+    margin-top:44px; background:var(--navy); color:var(--cream-card); border-radius:var(--radius); padding:24px 28px;
+  }
+  .recap-title{font-family:var(--disp); font-weight:600; font-size:1.1rem; margin-bottom:14px;}
+  .recap-row{display:flex; justify-content:space-between; font-size:.95rem; padding:8px 0; border-bottom:1px solid rgba(255,255,255,.12);}
+  .recap-total{display:flex; justify-content:space-between; font-size:1.05rem; padding:12px 0 0; margin-top:4px; font-weight:600;}
+  .recap-total b{color:var(--gold-soft);}
+  .recap-note{font-size:.82rem; color:#C9D6D2; margin-top:14px; font-style:italic;}
+
+  /* ---- evaluation panel (inside quiz result) ---- */
+  .eval-panel{
+    background:var(--navy); color:var(--cream-card); border-radius:var(--radius); padding:20px 24px; margin-bottom:24px; text-align:left;
+  }
+  .eval-title{font-family:var(--mono); font-size:.8rem; text-transform:uppercase; letter-spacing:.08em; color:var(--gold-soft); margin-bottom:10px;}
+  .eval-row{display:flex; justify-content:space-between; font-size:.95rem; padding:6px 0;}
+  .eval-final{border-top:1px solid rgba(255,255,255,.2); margin-top:6px; padding-top:10px; font-size:1.1rem; font-weight:600;}
+  .eval-final b{color:var(--gold-soft);}
+
+  /* ---- rubrik ---- */
+  .rubrik-box{margin-top:28px; margin-bottom:6px;}
+  .rubrik-scroll{overflow-x:auto; border:1px solid var(--paper-line); border-radius:var(--radius); background:var(--cream-card);}
+  .rubrik-table{width:100%; border-collapse:collapse; min-width:520px;}
+  .rubrik-table th, .rubrik-table td{padding:12px 14px; text-align:left; font-size:.92rem; border-bottom:1px solid var(--paper-line); vertical-align:top;}
+  .rubrik-table thead th{font-family:var(--mono); font-size:.76rem; text-transform:uppercase; background:var(--navy); color:var(--cream-card);}
+  .rubrik-table tbody tr:last-child td{border-bottom:none;}
+  .badge{display:inline-block; width:22px; height:22px; line-height:22px; text-align:center; border-radius:50%; color:#fff; font-family:var(--mono); font-weight:600; font-size:.8rem; margin-right:6px;}
+  .badge.a{background:#3E6B4F;}
+  .badge.b{background:var(--gold);}
+  .badge.c{background:#B8722E;}
+  .badge.d{background:var(--maroon);}
+  .kkm-note{font-size:.86rem; color:var(--ink-soft); margin-top:12px; font-style:italic;}
+
+  /* ---- predikat ---- */
+  .predikat-line{display:flex; justify-content:space-between; align-items:center; margin-top:14px; padding-top:14px; border-top:1px solid rgba(255,255,255,.2);}
+  .predikat-badge{
+    font-family:var(--disp); font-weight:700; font-size:1.3rem; width:42px; height:42px; line-height:42px; text-align:center;
+    border-radius:50%; background:var(--gold-soft); color:var(--navy);
+  }
+  .predikat-desc{font-size:.88rem; color:#C9D6D2; margin:10px 0 0; text-align:left;}
+
+  /* ---- sertifikat form ---- */
+  .cert-form{margin-top:26px; padding-top:22px; border-top:1px solid var(--paper-line); text-align:left;}
+  .cert-form label{display:block; font-family:var(--mono); font-size:.8rem; color:var(--ink-soft); margin-bottom:8px;}
+  .cert-form input{
+    width:100%; max-width:360px; font-family:var(--body); font-size:1rem; padding:10px 12px; border:1.5px solid var(--paper-line);
+    border-radius:3px; background:var(--bg); color:var(--ink); margin-bottom:12px;
+  }
+  .cert-form input:focus{border-color:var(--gold); outline:none;}
+  .cert-msg{font-family:var(--mono); font-size:.85rem; margin-top:10px;}
+  .cert-msg.ok{color:#2C4A38;}
+  .cert-msg.no{color:var(--maroon-deep);}
+
+  /* ---- certificate (print) ---- */
+  .certificate{display:none;}
+  .cert-border{
+    border:3px double var(--gold); border-radius:6px; padding:52px 48px; text-align:center; max-width:760px; margin:0 auto;
+    background:var(--cream-card); color:var(--ink);
+  }
+  .cert-seal{font-size:2.4rem;}
+  .cert-kop{font-family:var(--mono); font-size:.78rem; text-transform:uppercase; letter-spacing:.1em; color:var(--maroon); margin-top:10px;}
+  .cert-title{font-family:var(--disp); font-size:2.2rem; margin:18px 0 6px; color:var(--maroon-deep);}
+  .cert-sub{font-size:.95rem; color:var(--ink-soft); margin:0;}
+  .cert-name{font-family:var(--disp); font-size:1.8rem; font-weight:700; margin:14px 0; border-bottom:1px solid var(--gold-soft); display:inline-block; padding-bottom:8px; min-width:320px;}
+  .cert-body{font-size:1rem; line-height:1.8; max-width:560px; margin:18px auto;}
+  .cert-footer{display:flex; justify-content:space-between; align-items:flex-end; margin-top:46px; text-align:left;}
+  .cert-date{font-family:var(--mono); font-size:.85rem; color:var(--ink-soft);}
+  .cert-sign{text-align:center;}
+  .cert-sign-line{width:160px; border-top:1px solid var(--ink); margin-bottom:6px;}
+  .cert-sign-name{font-family:var(--disp); font-weight:600;}
+  .cert-sign-role{font-family:var(--mono); font-size:.72rem; color:var(--ink-soft);}
+
+  @media print{
+    body *{visibility:hidden;}
+    .certificate, .certificate *{visibility:visible;}
+    .certificate{display:block; position:absolute; top:0; left:0; width:100%; padding:40px;}
+  }
+  .chip{
+    display:block; width:100%; text-align:left; background:var(--cream-card); border:1.5px solid var(--paper-line);
+    padding:14px 16px; margin-bottom:10px; border-radius:var(--radius); font-family:var(--body); font-size:1.02rem;
+    cursor:pointer; color:var(--ink); transition:all .15s ease;
+  }
+  .chip:hover{border-color:var(--gold);}
+  .chip.selected{border-color:var(--maroon); background:var(--bg-alt);}
+  .chip.correct{border-color:#3E6B4F; background:#E4EEE4; color:#2C4A38;}
+  .chip.wrong{border-color:var(--maroon); background:#F4DEDC; color:var(--maroon-deep);}
+  .chip.done{cursor:default; opacity:.85;}
+  #match-status{margin-top:18px; font-family:var(--mono); font-size:.9rem; color:var(--ink-soft);}
+
+  /* ===== KUIS ===== */
+  .quiz-box{margin-top:30px; background:var(--cream-card); border:1px solid var(--paper-line); border-radius:var(--radius); padding:30px; box-shadow:var(--shadow);}
+  .q{display:none;}
+  .q.active{display:block;}
+  .q .qno{font-family:var(--mono); font-size:.8rem; color:var(--gold); text-transform:uppercase;}
+  .q h3{font-size:1.15rem; margin:10px 0 18px;}
+  .opt{
+    display:block; width:100%; text-align:left; background:var(--bg); border:1.5px solid var(--paper-line);
+    padding:13px 16px; margin-bottom:10px; border-radius:var(--radius); font-family:var(--body); font-size:1.03rem;
+    cursor:pointer; color:var(--ink);
+  }
+  .opt:hover{border-color:var(--gold);}
+  .opt.correct{border-color:#3E6B4F; background:#E4EEE4;}
+  .opt.wrong{border-color:var(--maroon); background:#F4DEDC;}
+  .quiz-nav{display:flex; justify-content:space-between; align-items:center; margin-top:22px;}
+  .quiz-result{display:none; text-align:center;}
+  .quiz-result .score{font-family:var(--disp); font-size:3rem; font-weight:700; color:var(--maroon-deep);}
+  .progress-dots{display:flex; gap:6px;}
+  .progress-dots span{width:8px; height:8px; border-radius:50%; background:var(--paper-line); display:inline-block;}
+  .progress-dots span.on{background:var(--maroon);}
+
+  /* ===== REFLEKSI ===== */
+  .summary-card{
+    margin-top:26px; background:var(--cream-card); border:1px solid var(--paper-line); border-radius:var(--radius);
+    padding:22px 26px; box-shadow:var(--shadow);
+  }
+  .summary-title{font-family:var(--disp); font-weight:600; font-size:1.1rem; margin-bottom:8px;}
+  .summary-empty{font-size:.95rem; color:var(--ink-soft);}
+  .summary-empty a{color:var(--maroon); text-decoration:underline;}
+  .summary-filled{display:none;}
+  .summary-filled.show{display:block;}
+  .summary-row{display:flex; justify-content:space-between; font-size:.95rem; padding:8px 0; border-bottom:1px solid var(--paper-line);}
+  .summary-final{font-weight:600;}
+  .summary-final b{color:var(--maroon-deep);}
+  .summary-comment{margin:14px 0 0; font-size:.95rem; background:var(--bg-alt); padding:12px 14px; border-radius:3px; border-left:3px solid var(--gold);}
+
+  .reflect-grid{display:flex; flex-direction:column; gap:22px; margin-top:30px;}
+  .reflect-grid label{font-family:var(--disp); font-weight:600; font-size:1.02rem; display:block; margin-bottom:8px;}
+  .reflect-grid textarea{
+    width:100%; min-height:90px; font-family:var(--body); font-size:.95rem; padding:14px; border-radius:var(--radius);
+    border:1.5px solid var(--paper-line); background:var(--cream-card); resize:vertical;
+  }
+  .reflect-grid textarea:focus{border-color:var(--gold); outline:none;}
+
+  .tindak-lanjut{
+    margin-top:34px; background:var(--navy); color:var(--cream-card); border-radius:var(--radius); padding:24px 28px;
+  }
+  .tl-title{font-family:var(--disp); font-weight:600; font-size:1.1rem; margin-bottom:8px;}
+  .tl-lead{font-size:.92rem; color:#C9D6D2; margin:0 0 14px;}
+  .tl-list{margin:0 0 18px; padding-left:20px; font-size:.95rem; line-height:1.7;}
+  .tl-list li{margin-bottom:6px;}
+  .tl-plan-label{display:block; font-family:var(--mono); font-size:.8rem; color:var(--gold-soft); margin-bottom:8px;}
+  #tl-plan{
+    width:100%; min-height:80px; font-family:var(--body); font-size:.95rem; padding:12px 14px; border-radius:3px;
+    border:1.5px solid rgba(255,255,255,.25); background:rgba(255,255,255,.06); color:var(--cream-card); resize:vertical;
+  }
+  #tl-plan::placeholder{color:#9FB0AB;}
+  #tl-plan:focus{border-color:var(--gold-soft); outline:none;}
+
+  #reflect-save{margin-top:22px;}
+  #reflect-msg{font-family:var(--mono); font-size:.85rem; color:var(--navy); margin-top:10px; display:none;}
+
+  /* ===== REFERENSI ===== */
+  .ref-list{margin-top:28px; display:flex; flex-direction:column; gap:0;}
+  .ref-list .item{padding:18px 0; border-top:1px solid var(--paper-line); font-size:1rem; display:flex; gap:16px;}
+  .ref-list .item:last-child{border-bottom:1px solid var(--paper-line);}
+  .ref-list .idx{font-family:var(--mono); color:var(--gold); flex:none;}
+  .ref-body p{margin:6px 0 0; line-height:1.6;}
+  .ref-tag{
+    display:inline-block; font-family:var(--mono); font-size:.7rem; text-transform:uppercase; letter-spacing:.05em;
+    color:var(--navy); background:var(--bg-alt); border:1px solid var(--paper-line); padding:3px 8px; border-radius:20px;
+  }
+  .ref-link{display:inline-block; margin-top:8px; font-family:var(--mono); font-size:.82rem; color:var(--maroon); text-decoration:underline;}
+  .ref-link:hover{color:var(--maroon-deep);}
+  .ref-note{font-size:.85rem; color:var(--ink-soft); margin-top:20px; font-style:italic;}
+
+  /* ===== PROFIL ===== */
+  .profile-card{
+    margin-top:30px; display:flex; gap:26px; align-items:center; background:var(--cream-card);
+    border:1px solid var(--paper-line); border-radius:var(--radius); padding:28px; box-shadow:var(--shadow); flex-wrap:wrap;
+  }
+  .avatar-photo{
+    width:110px; height:110px; border-radius:50%; flex:none; padding:4px;
+    background:linear-gradient(145deg, var(--gold-soft), var(--gold));
+    box-shadow:0 6px 18px rgba(42,33,20,0.25);
+  }
+  .avatar-photo img{
+    width:100%; height:100%; border-radius:50%; object-fit:cover; object-position:center 20%;
+    display:block; border:3px solid var(--cream-card);
+  }
+  .profile-card h3{font-size:1.2rem; margin-bottom:2px;}
+  .profile-card .role{font-family:var(--mono); font-size:.82rem; color:var(--maroon); text-transform:uppercase; letter-spacing:.05em;}
+  .profile-card p{font-size:1rem; color:var(--ink-soft); margin:10px 0 0; max-width:520px;}
+  .profile-points{margin:12px 0 0; padding-left:20px; font-size:1rem; color:var(--ink-soft); line-height:1.65; max-width:520px;}
+  .profile-points li{margin-bottom:5px;}
+
+  footer{text-align:center; padding:40px 20px; font-family:var(--mono); font-size:.78rem; color:var(--ink-soft);}
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:900px){
+    section{padding:72px 22px;}
+    #cover{min-height:88vh;}
+    .sidang-meja{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));}
+  }
+  @media(max-width:640px){
+    #topnav .wrap{padding:12px 18px; gap:10px;}
+    #topnav .stamp{display:none;}
+    #topnav nav{gap:2px; width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:2px;}
+    #topnav nav a{padding:6px 8px; white-space:nowrap;}
+    section{padding:56px 18px;}
+    #cover{min-height:82vh; padding-top:48px;}
+    #cover .seal{width:180px; height:180px; right:-30px; top:-30px;}
+    #cover .dateline{gap:16px 22px;}
+    .agenda a{padding:16px 4px; gap:14px;}
+    .agenda .txt b{font-size:1rem;}
+    .agenda .go{display:none;}
+    .steps{grid-template-columns:1fr;}
+    .obj-list .row{flex-direction:column; gap:8px;}
+    .sidang-meja{grid-template-columns:1fr; gap:16px;}
+    .kursi{height:260px;}
+    .piagam{padding:20px 18px;}
+    .match-wrap{gap:26px;}
+    .quiz-box{padding:22px 18px;}
+    .quiz-nav{flex-wrap:wrap; gap:12px;}
+    .profile-card{flex-direction:column; text-align:center; padding:24px 20px;}
+    .profile-card p{max-width:none;}
+    .subnav{gap:6px; padding:12px; margin:20px 0 34px;}
+    .subnav a{font-size:.74rem; padding:7px 10px;}
+    .concept-card{flex-direction:column; gap:14px;}
+    .ct-row{grid-template-columns:1fr;}
+    .ct-row div{border-right:none;}
+    .ct-head{display:none;}
+    .ct-row:not(.ct-head) div:nth-child(1)::before{content:"Yamin: "; font-family:var(--mono); font-size:.7rem; color:var(--gold); display:block;}
+    .ct-row:not(.ct-head) div:nth-child(2)::before{content:"Soepomo: "; font-family:var(--mono); font-size:.7rem; color:var(--gold); display:block;}
+    .ct-row:not(.ct-head) div:nth-child(3)::before{content:"Soekarno: "; font-family:var(--mono); font-size:.7rem; color:var(--gold); display:block;}
+    .mini-timeline{flex-wrap:wrap; row-gap:22px;}
+    .tl-track{display:none;}
+    .tl-pt{flex:1 1 30%;}
+    .before-after{flex-direction:column; align-items:stretch;}
+    .ba-arrow{transform:rotate(90deg); text-align:center;}
+  }
+  @media(max-width:380px){
+    #cover h1{font-size:2rem;}
+    .btn{padding:12px 20px; font-size:.76rem;}
+    .kursi{height:280px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .kursi-inner{transition:none;}
+    .btn{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<div id="topnav">
+  <div class="wrap">
+    <div class="brand">Sidang Gagasan</div>
+    <nav>
+      <a href="#menu">Menu</a>
+      <a href="#tujuan">Tujuan</a>
+      <a href="#materi">Materi</a>
+      <a href="#video">Video</a>
+      <a href="#aktivitas">Aktivitas</a>
+      <a href="#kuis">Kuis</a>
+      <a href="#refleksi">Refleksi</a>
+      <a href="#referensi">Referensi</a>
+    </nav>
+    <div class="stamp">BPUPKI · 1945</div>
+  </div>
+</div>
+
+<!-- 1. COVER -->
+<section id="cover">
+  <svg class="seal" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="none" stroke="#7C2C29" stroke-width="2"/><circle cx="50" cy="50" r="38" fill="none" stroke="#7C2C29" stroke-width="1"/><text x="50" y="55" text-anchor="middle" font-family="Fraunces" font-size="14" fill="#7C2C29">1945</text></svg>
+  <div class="kicker">Media Pembelajaran Interaktif (MPI) · Pendidikan Pancasila · Fase E</div>
+  <h1>Gagasan Pendiri Bangsa tentang Dasar Negara</h1>
+  <p class="sub">Adik-adik akan duduk di ruang Sidang BPUPKI, mendengar tiga gagasan besar tentang dasar negara Indonesia, dan menelusuri jalan panjang menuju Pancasila.</p>
+  <a href="#menu" class="btn">Masuki Ruang Sidang ↓</a>
+  <div class="dateline">
+    <div>29 Mei 1945<b>Moh. Yamin</b></div>
+    <div>31 Mei 1945<b>Soepomo</b></div>
+    <div>1 Juni 1945<b>Soekarno</b></div>
+    <div>22 Juni 1945<b>Piagam Jakarta</b></div>
+  </div>
+</section>
+
+<!-- 2. MENU -->
+<section id="menu">
+  <div class="eyebrow">Daftar Acara</div>
+  <h2>Agenda Ruang Belajar</h2>
+  <ul class="agenda">
+    <li><a href="#petunjuk"><span class="no">01</span><span class="txt"><b>Petunjuk Penggunaan</b><span>Cara menjelajahi MPI ini</span></span><span class="go">buka →</span></a></li>
+    <li><a href="#tujuan"><span class="no">02</span><span class="txt"><b>Tujuan Pembelajaran</b><span>Apa yang akan adik-adik kuasai</span></span><span class="go">buka →</span></a></li>
+    <li><a href="#materi"><span class="no">03</span><span class="txt"><b>Materi</b><span>Gagasan Yamin, Soepomo, Soekarno & Piagam Jakarta</span></span><span class="go">buka →</span></a></li>
+    <li><a href="#video"><span class="no">04</span><span class="txt"><b>Video</b><span>Rekonstruksi suasana sidang BPUPKI</span></span><span class="go">buka →</span></a></li>
+    <li><a href="#aktivitas"><span class="no">05</span><span class="txt"><b>Aktivitas</b><span>Cocokkan tokoh dengan gagasannya</span></span><span class="go">buka →</span></a></li>
+    <li><a href="#kuis"><span class="no">06</span><span class="txt"><b>Kuis</b><span>Uji pemahaman, 5 soal bernilai</span></span><span class="go">buka →</span></a></li>
+    <li><a href="#refleksi"><span class="no">07</span><span class="txt"><b>Refleksi</b><span>Menuliskan makna gagasan bagi diri sendiri</span></span><span class="go">buka →</span></a></li>
+    <li><a href="#referensi"><span class="no">08</span><span class="txt"><b>Referensi</b><span>Sumber belajar lanjutan</span></span><span class="go">buka →</span></a></li>
+    <li><a href="#profil"><span class="no">09</span><span class="txt"><b>Profil Pengembang</b><span>Tentang penyusun modul ini</span></span><span class="go">buka →</span></a></li>
+  </ul>
+</section>
+
+<!-- 3. PETUNJUK PENGGUNAAN -->
+<section id="petunjuk">
+  <div class="eyebrow">Sebelum Mulai</div>
+  <h2>Petunjuk Penggunaan</h2>
+  <div class="steps">
+    <div class="card"><div class="num">01</div><h3>Jelajahi urut atau bebas</h3><p>Gunakan menu di atas untuk melompat ke bagian mana pun, atau gulir dari atas ke bawah secara berurutan.</p></div>
+    <div class="card"><div class="num">02</div><h3>Baca materi dulu</h3><p>Klik kartu tokoh pada bagian Materi untuk membalik kartu dan membaca gagasannya.</p></div>
+    <div class="card"><div class="num">03</div><h3>Coba aktivitas</h3><p>Cocokkan setiap tokoh dengan gagasannya sebelum mengerjakan kuis.</p></div>
+    <div class="card"><div class="num">04</div><h3>Kerjakan kuis</h3><p>Jawab 5 soal pilihan ganda. Skor akhir akan muncul di layar.</p></div>
+    <div class="card"><div class="num">05</div><h3>Tulis refleksi</h3><p>Isi kotak refleksi dengan kata-kata sendiri, lalu simpan sebagai catatan pribadi.</p></div>
+  </div>
+  <div class="offline-note">
+    <b>📡 Berjalan tanpa internet.</b> Semua materi, ikon, dan skrip interaktif tersimpan langsung di dalam berkas ini. Setelah diunduh, modul dapat dibuka dan digunakan sepenuhnya offline — cocok untuk sekolah dengan akses internet terbatas. Cukup salin satu folder (file HTML beserta folder <code>assets/</code> bila memuat video) ke perangkat siswa.
+  </div>
+</section>
+
+<!-- 4. TUJUAN PEMBELAJARAN -->
+<section id="tujuan">
+  <div class="eyebrow">Arah Belajar</div>
+  <h2>Capaian &amp; Tujuan Pembelajaran</h2>
+
+  <div class="cp-box">
+    <span class="cp-label">Capaian Pembelajaran — Fase E, Elemen Pancasila</span>
+    <p>Pada akhir Fase E, peserta didik mampu <b>menganalisis cara pandang para perumus Pancasila tentang dasar negara</b>; serta <b>menganalisis kedudukan Pancasila</b> sebagai dasar negara, pandangan hidup bangsa, dan ideologi negara.</p>
+    <p class="cp-source">Sumber: Keputusan Kepala Badan Standar, Kurikulum, dan Asesmen Pendidikan, Kementerian Pendidikan Dasar dan Menengah, Nomor 046/H/KR/2025 tentang Capaian Pembelajaran pada PAUD, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah.</p>
+    <p class="cp-note">Cakupan modul ini: indikator pertama — cara pandang para perumus Pancasila tentang dasar negara. Indikator kedua (kedudukan Pancasila sebagai dasar negara, pandangan hidup bangsa, dan ideologi negara) direkomendasikan sebagai modul lanjutan.</p>
+  </div>
+
+  <p class="tp-lead">Setiap Tujuan Pembelajaran (TP) di bawah ini dirumuskan dengan <b>kata kerja operasional terukur</b> dan langsung terhubung ke satu instrumen penilaian dalam media ini.</p>
+
+  <div class="obj-list">
+    <div class="row">
+      <span class="tag">TP A</span>
+      <div class="row-body">
+        <p>Melalui kajian sumber sejarah dan diskusi, adik-adik dapat <b>menjelaskan</b> cara pandang Moh. Yamin, Soepomo, dan Soekarno tentang dasar negara dengan tepat.</p>
+        <div class="indikator">Indikator penilaian: <b>Kuis</b> soal 1, 2, 5 · <b>Aktivitas</b> isian Tingkat 2</div>
+      </div>
+    </div>
+    <div class="row">
+      <span class="tag">TP B</span>
+      <div class="row-body">
+        <p>Melalui aktivitas mencocokkan tokoh dan gagasan, adik-adik dapat <b>membandingkan</b> persamaan dan perbedaan ketiga gagasan tersebut secara sistematis.</p>
+        <div class="indikator">Indikator penilaian: <b>Aktivitas</b> Tingkat 1 — mencocokkan tokoh (skor 3/3)</div>
+      </div>
+    </div>
+    <div class="row">
+      <span class="tag">TP C</span>
+      <div class="row-body">
+        <p>Melalui telaah Piagam Jakarta, adik-adik dapat <b>menganalisis</b> cara pandang para perumus dalam proses perumusan dasar negara hingga disahkan menjadi Pancasila pada 18 Agustus 1945.</p>
+        <div class="indikator">Indikator penilaian: <b>Kuis</b> soal 3, 4 · <b>Aktivitas</b> studi kasus Tingkat 3</div>
+      </div>
+    </div>
+    <div class="row">
+      <span class="tag">TP D</span>
+      <div class="row-body">
+        <p>Melalui refleksi tertulis, adik-adik dapat <b>menunjukkan</b> sikap menghargai proses musyawarah para pendiri bangsa dalam merumuskan dasar negara.</p>
+        <div class="indikator">Indikator penilaian: <b>Refleksi</b> — pertanyaan 1, 2, dan 3</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. MATERI -->
+<section id="materi">
+  <div class="eyebrow">Ruang Sidang</div>
+  <h2>Tiga Gagasan, Satu Tujuan</h2>
+  <p class="intro">Materi ini disusun bertahap: mulai dari konsep dasar, lalu konteks sejarah, gagasan tiap tokoh, hingga hasil akhirnya. Ikuti urutan sub-topik di bawah, atau lompat langsung dengan tombol ini.</p>
+
+  <div class="subnav" role="navigation" aria-label="Sub-topik Materi">
+    <a href="#m-dasar">5.1 Apa itu Dasar Negara?</a>
+    <a href="#m-konteks">5.2 Konteks Sidang BPUPKI</a>
+    <a href="#m-tokoh">5.3 Tiga Gagasan Tokoh</a>
+    <a href="#m-piagam">5.4 Piagam Jakarta</a>
+    <a href="#m-ringkasan">5.5 Ringkasan</a>
+  </div>
+
+  <!-- 5.1 -->
+  <div class="subtopic" id="m-dasar">
+    <div class="sub-head"><span class="sub-no">5.1</span><h3>Apa itu Dasar Negara?</h3></div>
+    <div class="concept-card">
+      <svg class="concept-icon" viewBox="0 0 48 48" fill="none" stroke="#7C2C29" stroke-width="2"><path d="M8 40h32"/><path d="M12 40V20l12-10 12 10v20"/><path d="M18 40V26h12v14"/></svg>
+      <ul>
+        <li>Dasar negara adalah pijakan utama dalam menyelenggarakan kehidupan berbangsa dan bernegara.</li>
+        <li>Ibarat <b>fondasi rumah</b> — menentukan arah dan bentuk bangunan yang berdiri di atasnya.</li>
+        <li>Tanpa dasar negara yang disepakati bersama, arah tujuan negara mudah goyah.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5.2 -->
+  <div class="subtopic" id="m-konteks">
+    <div class="sub-head"><span class="sub-no">5.2</span><h3>Konteks: Sidang BPUPKI</h3></div>
+    <ul class="brief-list">
+      <li>BPUPKI dibentuk Jepang pada 29 April 1945 untuk menyelidiki usaha persiapan kemerdekaan Indonesia.</li>
+      <li>Sidang pertama BPUPKI khusus membahas rumusan dasar negara.</li>
+      <li>Tiga tokoh tampil bergantian menyampaikan gagasannya di depan sidang.</li>
+    </ul>
+    <div class="mini-timeline">
+      <div class="tl-track"></div>
+      <div class="tl-pt"><span class="tl-dot"></span><b>29 Mei</b><span>Yamin</span></div>
+      <div class="tl-pt"><span class="tl-dot"></span><b>31 Mei</b><span>Soepomo</span></div>
+      <div class="tl-pt"><span class="tl-dot"></span><b>1 Jun</b><span>Soekarno</span></div>
+      <div class="tl-pt"><span class="tl-dot gold"></span><b>22 Jun</b><span>Piagam Jakarta</span></div>
+      <div class="tl-pt"><span class="tl-dot gold"></span><b>18 Ags</b><span>Pancasila sah</span></div>
+    </div>
+  </div>
+
+  <!-- 5.3 -->
+  <div class="subtopic" id="m-tokoh">
+    <div class="sub-head"><span class="sub-no">5.3</span><h3>Tiga Gagasan Tokoh</h3></div>
+    <p class="intro">Klik setiap kursi untuk membuka dan menutup gagasan tokoh.</p>
+
+    <div class="sidang-meja">
+      <div class="kursi" data-k="yamin">
+        <div class="kursi-inner">
+          <div class="kursi-face kursi-front">
+            <span class="tanggal">29 Mei 1945</span>
+            <svg class="mic" viewBox="0 0 24 24" fill="none" stroke="#7C2C29" stroke-width="1.5"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="22"/></svg>
+            <h3>Mohammad Yamin</h3>
+            <span class="hint">klik untuk membuka →</span>
+          </div>
+          <div class="kursi-face kursi-back">
+            <h4>Gagasan Lisan</h4>
+            <ul>
+              <li>Peri Kebangsaan</li>
+              <li>Peri Kemanusiaan</li>
+              <li>Peri Ketuhanan</li>
+              <li>Peri Kerakyatan</li>
+              <li>Kesejahteraan Rakyat</li>
+            </ul>
+            <h4 style="margin-top:14px;">Catatan</h4>
+            <ul><li>Yamin juga menyerahkan rancangan tertulis dengan rumusan berbeda; para sejarawan masih mendiskusikan keasliannya.</li></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="kursi" data-k="soepomo">
+        <div class="kursi-inner">
+          <div class="kursi-face kursi-front">
+            <span class="tanggal">31 Mei 1945</span>
+            <svg class="mic" viewBox="0 0 24 24" fill="none" stroke="#7C2C29" stroke-width="1.5"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="22"/></svg>
+            <h3>Soepomo</h3>
+            <span class="hint">klik untuk membuka →</span>
+          </div>
+          <div class="kursi-face kursi-back">
+            <h4>Teori Negara Integralistik</h4>
+            <ul>
+              <li>Persatuan</li>
+              <li>Kekeluargaan</li>
+              <li>Keseimbangan lahir dan batin</li>
+              <li>Musyawarah</li>
+              <li>Keadilan rakyat</li>
+            </ul>
+            <h4 style="margin-top:14px;">Catatan</h4>
+            <ul><li>Soepomo menekankan negara sebagai satu kesatuan yang tidak memisahkan individu dari masyarakat.</li></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="kursi" data-k="soekarno">
+        <div class="kursi-inner">
+          <div class="kursi-face kursi-front">
+            <span class="tanggal">1 Juni 1945</span>
+            <svg class="mic" viewBox="0 0 24 24" fill="none" stroke="#7C2C29" stroke-width="1.5"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="22"/></svg>
+            <h3>Soekarno</h3>
+            <span class="hint">klik untuk membuka →</span>
+          </div>
+          <div class="kursi-face kursi-back">
+            <h4>Pancasila</h4>
+            <ul>
+              <li>Kebangsaan Indonesia</li>
+              <li>Internasionalisme / Peri Kemanusiaan</li>
+              <li>Mufakat / Demokrasi</li>
+              <li>Kesejahteraan Sosial</li>
+              <li>Ketuhanan Yang Maha Esa</li>
+            </ul>
+            <h4 style="margin-top:14px;">Catatan</h4>
+            <ul><li>Soekarno juga menawarkan pemadatan menjadi Trisila lalu Ekasila (Gotong Royong). Pidato ini kemudian diperingati sebagai hari lahirnya istilah "Pancasila".</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="compare-wrap">
+      <div class="eyebrow" style="margin-bottom:6px;">Ringkas &amp; Bandingkan</div>
+      <div class="compare-table" role="table" aria-label="Perbandingan gagasan tiga tokoh">
+        <div class="ct-row ct-head" role="row">
+          <div role="columnheader">Yamin</div>
+          <div role="columnheader">Soepomo</div>
+          <div role="columnheader">Soekarno</div>
+        </div>
+        <div class="ct-row" role="row"><div>Peri Kebangsaan</div><div>Persatuan</div><div>Kebangsaan Indonesia</div></div>
+        <div class="ct-row" role="row"><div>Peri Kemanusiaan</div><div>Kekeluargaan</div><div>Internasionalisme</div></div>
+        <div class="ct-row" role="row"><div>Peri Ketuhanan</div><div>Keseimbangan lahir-batin</div><div>Mufakat / Demokrasi</div></div>
+        <div class="ct-row" role="row"><div>Peri Kerakyatan</div><div>Musyawarah</div><div>Kesejahteraan Sosial</div></div>
+        <div class="ct-row" role="row"><div>Kesejahteraan Rakyat</div><div>Keadilan rakyat</div><div>Ketuhanan YME</div></div>
+      </div>
+      <p class="compare-note">Perhatikan: ketiganya sama-sama memuat semangat persatuan, kerakyatan, dan ketuhanan — meski urutan dan istilahnya berbeda.</p>
+    </div>
+  </div>
+
+  <!-- 5.4 -->
+  <div class="subtopic" id="m-piagam">
+    <div class="sub-head"><span class="sub-no">5.4</span><h3>Piagam Jakarta</h3></div>
+    <div class="piagam">
+      <div class="eyebrow" style="margin-bottom:6px;">22 Juni 1945</div>
+      <ul class="piagam-list">
+        <li><b>Siapa merumuskan:</b> Panitia Sembilan, hasil kompromi dari sidang BPUPKI.</li>
+        <li><b>Isi awal:</b> memuat rancangan dasar negara, termasuk kalimat kewajiban menjalankan syariat Islam bagi pemeluknya pada sila pertama.</li>
+        <li><b>Perubahan penting:</b> 18 Agustus 1945, sehari setelah proklamasi, PPKI mengesahkan UUD 1945.</li>
+      </ul>
+      <div class="before-after">
+        <div class="ba-box"><span class="ba-label">Piagam Jakarta</span>Ketuhanan, dengan kewajiban menjalankan syariat Islam bagi pemeluknya</div>
+        <div class="ba-arrow">→</div>
+        <div class="ba-box ba-final"><span class="ba-label">UUD 1945 (sah)</span>Ketuhanan Yang Maha Esa</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5.5 -->
+  <div class="subtopic" id="m-ringkasan">
+    <div class="sub-head"><span class="sub-no">5.5</span><h3>Ringkasan</h3></div>
+    <div class="recap-box">
+      <ul>
+        <li>Tiga tokoh — Yamin, Soepomo, Soekarno — menyampaikan gagasan dasar negara dengan istilah berbeda namun semangat serupa.</li>
+        <li>Panitia Sembilan merangkumnya dalam Piagam Jakarta pada 22 Juni 1945.</li>
+        <li>Sila pertama diubah demi persatuan, lalu disahkan sebagai Pancasila pada 18 Agustus 1945.</li>
+      </ul>
+      <a href="#video" class="btn ghost">Lanjut tonton video →</a>
+    </div>
+  </div>
+</section>
+
+<!-- 6. VIDEO -->
+<section id="video">
+  <div class="eyebrow">Tonton</div>
+  <h2>Rekonstruksi Suasana Sidang</h2>
+  <div class="video-wrap">
+    <!--
+      Video lokal, bukan embed internet.
+      Letakkan berkas video (mis. sidang-bpupki.mp4) di folder ./assets/video/
+      persis di samping file HTML ini, lalu sesuaikan path "src" di bawah.
+      Format .mp4 (H.264) direkomendasikan agar kompatibel di semua perangkat.
+    -->
+    <video controls preload="metadata" poster="assets/video/poster-sidang.jpg">
+      <source src="assets/video/sidang-bpupki.mp4" type="video/mp4">
+      <div class="video-fallback">
+        Video belum tersedia. Simpan berkas video di <code>assets/video/sidang-bpupki.mp4</code> agar dapat diputar secara offline.
+      </div>
+    </video>
+  </div>
+  <p class="video-cap">Durasi ± 6 menit — perhatikan cara ketiga tokoh menyampaikan gagasan secara musyawarah.</p>
+  <ul class="edit-note">
+    <li>Video diputar dari berkas lokal, bukan dari internet.</li>
+    <li>Simpan berkas video di folder <code>assets/video/</code>, di samping file HTML ini.</li>
+    <li>Sesuaikan nama berkas pada atribut <code>src</code> jika berbeda dari <code>sidang-bpupki.mp4</code>.</li>
+  </ul>
+</section>
+
+<!-- 7. AKTIVITAS -->
+<section id="aktivitas">
+  <div class="eyebrow">Aktivitas</div>
+  <h2>Latihan Berjenjang</h2>
+  <p class="intro">Tiga latihan berikut disusun dari yang paling mudah ke yang paling menantang. Setiap jawaban langsung diperiksa saat itu juga, dan skor totalnya akan dibawa ke Panel Evaluasi di bagian Kuis.</p>
+
+  <!-- Tingkat 1: Mencocokkan -->
+  <div class="level-block">
+    <div class="level-head">
+      <span class="level-tag l1">Tingkat 1 · Dasar</span>
+      <span class="level-tp">selaras TP A &amp; TP B</span>
+    </div>
+    <h3>Mencocokkan Tokoh dengan Gagasannya</h3>
+    <p>Klik satu tokoh di kolom kiri, lalu klik gagasan yang menurut adik-adik paling tepat di kolom kanan.</p>
+    <div class="match-wrap">
+      <div class="match-col">
+        <h4>Tokoh</h4>
+        <div id="match-left"></div>
+      </div>
+      <div class="match-col">
+        <h4>Gagasan Pokok</h4>
+        <div id="match-right"></div>
+      </div>
+    </div>
+    <div id="match-status">Skor: 0 / 3 pasangan benar</div>
+  </div>
+
+  <!-- Tingkat 2: Isian singkat -->
+  <div class="level-block">
+    <div class="level-head">
+      <span class="level-tag l2">Tingkat 2 · Menengah</span>
+      <span class="level-tp">selaras TP A &amp; TP C</span>
+    </div>
+    <h3>Isian Singkat</h3>
+    <p>Lengkapi titik-titik berikut, lalu klik "Periksa Jawaban".</p>
+    <div class="isian-list">
+      <div class="isian-row" data-answer="29">
+        <label>1. BPUPKI dibentuk pada tanggal <input type="text" class="isian-input" placeholder="..." size="4"> April 1945.</label>
+        <span class="isian-fb"></span>
+      </div>
+      <div class="isian-row" data-answer="sembilan|9">
+        <label>2. Panitia yang merumuskan Piagam Jakarta disebut Panitia <input type="text" class="isian-input" placeholder="..." size="10">.</label>
+        <span class="isian-fb"></span>
+      </div>
+      <div class="isian-row" data-answer="esa">
+        <label>3. Setelah diubah, sila pertama berbunyi "Ketuhanan Yang Maha <input type="text" class="isian-input" placeholder="..." size="8">".</label>
+        <span class="isian-fb"></span>
+      </div>
+    </div>
+    <button class="btn ghost" id="isian-check">Periksa Jawaban</button>
+    <div id="isian-status">Skor: belum diperiksa</div>
+  </div>
+
+  <!-- Tingkat 3: Studi kasus -->
+  <div class="level-block">
+    <div class="level-head">
+      <span class="level-tag l3">Tingkat 3 · Lanjutan</span>
+      <span class="level-tp">selaras TP C &amp; TP D</span>
+    </div>
+    <h3>Studi Kasus Singkat</h3>
+    <div class="case-box">
+      <p><i>Andi berpendapat, dasar negara sebaiknya dirumuskan satu orang saja agar cepat selesai, tanpa perlu bermusyawarah dengan tokoh lain.</i></p>
+      <p><b>Menurutmu, apakah pendapat Andi sesuai dengan semangat perumusan dasar negara oleh BPUPKI?</b></p>
+    </div>
+    <div id="case-options">
+      <button class="opt case-opt" data-correct="false">Sesuai — musyawarah hanya membuang waktu.</button>
+      <button class="opt case-opt" data-correct="true">Tidak sesuai — dasar negara dirumuskan bersama lewat sidang dan musyawarah tiga tokoh, lalu disepakati Panitia Sembilan.</button>
+      <button class="opt case-opt" data-correct="false">Sesuai — toh yang dipakai akhirnya hanya gagasan Soekarno.</button>
+      <button class="opt case-opt" data-correct="false">Tidak relevan — dasar negara tidak perlu dirumuskan bersama.</button>
+    </div>
+    <div id="case-fb" class="case-fb"></div>
+  </div>
+
+  <div class="recap-card" id="recap-card">
+    <div class="recap-title">📊 Rekap Aktivitas (otomatis)</div>
+    <div class="recap-row"><span>Tingkat 1 — Mencocokkan</span><b id="recap-1">0 / 3</b></div>
+    <div class="recap-row"><span>Tingkat 2 — Isian singkat</span><b id="recap-2">0 / 3</b></div>
+    <div class="recap-row"><span>Tingkat 3 — Studi kasus</span><b id="recap-3">0 / 1</b></div>
+    <div class="recap-total"><span>Total Aktivitas</span><b id="recap-total">0 / 7</b></div>
+    <p class="recap-note">Skor ini otomatis dibawa ke Panel Evaluasi pada bagian Kuis berikutnya.</p>
+  </div>
+</section>
+
+<!-- 8. KUIS / EVALUASI -->
+<section id="kuis">
+  <div class="eyebrow">Panel Evaluasi</div>
+  <h2>Evaluasi</h2>
+  <p class="intro">Skor Aktivitas digabung dengan 5 soal pilihan ganda berikut untuk menghasilkan skor akhir, predikat otomatis, dan sertifikat digital.</p>
+
+  <div class="rubrik-box">
+    <div class="eyebrow" style="margin-bottom:10px;">Rubrik Penilaian</div>
+    <div class="rubrik-scroll">
+      <table class="rubrik-table">
+        <thead><tr><th>Skor Akhir (dari 12)</th><th>Predikat</th><th>Kriteria</th></tr></thead>
+        <tbody>
+          <tr><td>11–12 (92–100%)</td><td><span class="badge a">A</span> Sangat Baik</td><td>Menguasai seluruh gagasan tokoh dan mampu menganalisis proses perumusan dasar negara secara mendalam dan tepat.</td></tr>
+          <tr><td>9–10 (75–83%)</td><td><span class="badge b">B</span> Baik</td><td>Memahami gagasan tokoh dan proses perumusan dengan baik, hanya sedikit kekeliruan.</td></tr>
+          <tr><td>7–8 (58–67%)</td><td><span class="badge c">C</span> Cukup</td><td>Memahami sebagian besar konsep, namun masih perlu penguatan pada beberapa bagian.</td></tr>
+          <tr><td>0–6 (0–50%)</td><td><span class="badge d">D</span> Perlu Bimbingan</td><td>Disarankan membaca ulang bagian Materi dan mengulang Aktivitas sebelum melanjutkan.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="kkm-note">Kriteria Ketuntasan Minimal (KKM): skor ≥ 7 dari 12 — predikat C ke atas berhak mencetak Sertifikat Digital.</p>
+  </div>
+
+  <div class="quiz-box">
+    <div id="quiz-questions"></div>
+    <div class="quiz-result" id="quiz-result">
+      <div class="eval-panel">
+        <div class="eval-title">Panel Evaluasi</div>
+        <div class="eval-row"><span>Skor Aktivitas</span><b id="eval-aktivitas">0 / 7</b></div>
+        <div class="eval-row"><span>Skor Kuis</span><b id="eval-kuis">0 / 5</b></div>
+        <div class="eval-row eval-final"><span>Skor Akhir</span><b id="eval-final">0 / 12</b></div>
+        <div class="predikat-line">
+          <span>Predikat</span>
+          <span class="predikat-badge" id="predikat-badge">–</span>
+        </div>
+        <p class="predikat-desc" id="predikat-desc"></p>
+      </div>
+      <div class="score" id="quiz-score">0/5</div>
+      <p id="quiz-feedback"></p>
+      <button class="btn ghost" onclick="restartQuiz()">Ulangi Kuis</button>
+
+      <div class="cert-form" id="cert-form">
+        <label for="siswa-nama">Nama lengkap (untuk sertifikat)</label>
+        <input type="text" id="siswa-nama" placeholder="Tulis nama lengkap adik-adik...">
+        <button class="btn" id="cert-btn">🖨️ Cetak Sertifikat</button>
+        <p class="cert-msg" id="cert-msg"></p>
+      </div>
+    </div>
+    <div class="quiz-nav" id="quiz-nav">
+      <div class="progress-dots" id="quiz-dots"></div>
+      <button class="btn ghost" id="quiz-next" disabled>Berikutnya →</button>
+    </div>
+  </div>
+</section>
+
+<!-- Sertifikat digital (khusus tampilan cetak) -->
+<div class="certificate" id="certificate">
+  <div class="cert-border">
+    <div class="cert-seal">🏛</div>
+    <div class="cert-kop">Media Pembelajaran Interaktif (MPI) · Sidang Gagasan tentang Dasar Negara</div>
+    <h1 class="cert-title">Sertifikat Penyelesaian</h1>
+    <p class="cert-sub">Diberikan kepada</p>
+    <div class="cert-name" id="cert-name">—</div>
+    <p class="cert-body">
+      atas keberhasilan menyelesaikan modul pembelajaran<br>
+      <b>“Gagasan Pendiri Bangsa tentang Dasar Negara”</b><br>
+      dengan skor akhir <b id="cert-score">–</b> dan predikat <b id="cert-predikat">–</b>
+    </p>
+    <div class="cert-footer">
+      <div class="cert-date" id="cert-date">–</div>
+      <div class="cert-sign">
+        <div class="cert-sign-line"></div>
+        <div class="cert-sign-name">Wahyuni Pua Aru</div>
+        <div class="cert-sign-role">Pengembang Media Pembelajaran</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 9. REFLEKSI -->
+<section id="refleksi">
+  <div class="eyebrow">Renungkan</div>
+  <h2>Refleksi</h2>
+  <p class="intro">Refleksi ini bukan penilaian tambahan — ini ruang jujur untuk memahami proses belajarmu sendiri. Tidak ada jawaban benar atau salah di sini, adik-adik. 💛</p>
+
+  <div class="summary-card" id="summary-card">
+    <div class="summary-title">📋 Ringkasan Hasil Belajarmu</div>
+    <div class="summary-empty" id="summary-empty">Selesaikan dulu bagian <a href="#kuis">Evaluasi</a> supaya ringkasan skormu muncul di sini, ya!</div>
+    <div class="summary-filled" id="summary-filled">
+      <div class="summary-row"><span>Skor Aktivitas</span><b id="sum-aktivitas">–</b></div>
+      <div class="summary-row"><span>Skor Kuis</span><b id="sum-kuis">–</b></div>
+      <div class="summary-row summary-final"><span>Skor Akhir</span><b id="sum-final">–</b></div>
+      <div class="summary-row"><span>Predikat</span><b id="sum-predikat">–</b></div>
+      <p class="summary-comment" id="summary-comment"></p>
+    </div>
+  </div>
+
+  <div class="reflect-grid">
+    <div>
+      <label>1. Apa yang paling saya pahami dari materi ini?</label>
+      <textarea placeholder="Tulis jawabanmu di sini..."></textarea>
+    </div>
+    <div>
+      <label>2. Bagian mana yang masih terasa sulit?</label>
+      <textarea placeholder="Tidak apa-apa kalau masih ada yang membingungkan — tulis saja apa adanya..."></textarea>
+    </div>
+    <div>
+      <label>3. Nilai apa dari proses musyawarah para pendiri bangsa yang bisa kamu terapkan di sekolah?</label>
+      <textarea placeholder="Tulis jawabanmu di sini..."></textarea>
+    </div>
+  </div>
+
+  <div class="tindak-lanjut" id="tindak-lanjut">
+    <div class="tl-title">🧭 Langkah Selanjutnya</div>
+    <p class="tl-lead" id="tl-lead">Setelah menyelesaikan Evaluasi, saran langkah belajar berikutnya akan muncul di sini — apapun hasilnya, itu bagian normal dari proses belajar.</p>
+    <ul class="tl-list" id="tl-list"></ul>
+    <label class="tl-plan-label" for="tl-plan">Rencana tindak lanjutku — apa yang akan aku lakukan minggu ini?</label>
+    <textarea id="tl-plan" placeholder="Contoh: aku akan membaca ulang bagian 5.3 tentang tiga gagasan tokoh, lalu mencoba lagi Aktivitas Tingkat 2..."></textarea>
+  </div>
+
+  <button class="btn" id="reflect-save">Simpan Refleksi</button>
+  <div id="reflect-msg">✓ Refleksi tersimpan untuk sesi ini.</div>
+</section>
+
+<!-- 10. REFERENSI -->
+<section id="referensi">
+  <div class="eyebrow">Sumber Belajar</div>
+  <h2>Referensi</h2>
+  <p class="intro">Daftar ini terpisah dari alur Materi–Refleksi supaya tidak mengganggu urutan belajar utama. Buka kapan saja bila ingin menelusuri sumber aslinya. Gaya sitasi: <b>APA edisi ke-7</b>.</p>
+
+  <div class="ref-list">
+    <div class="item">
+      <span class="idx">01</span>
+      <div class="ref-body">
+        <span class="ref-tag">Peraturan</span>
+        <p>Badan Standar, Kurikulum, dan Asesmen Pendidikan, Kementerian Pendidikan Dasar dan Menengah. (2025). <i>Keputusan Kepala Badan Standar, Kurikulum, dan Asesmen Pendidikan Nomor 046/H/KR/2025 tentang Capaian Pembelajaran pada Pendidikan Anak Usia Dini, Jenjang Pendidikan Dasar, dan Jenjang Pendidikan Menengah</i>. Kementerian Pendidikan Dasar dan Menengah.</p>
+        <a class="ref-link" href="https://guru.kemendikdasmen.go.id/dokumen/74r6Yln0zK" target="_blank" rel="noopener">Buka dokumen resmi ↗</a>
+      </div>
+    </div>
+    <div class="item">
+      <span class="idx">02</span>
+      <div class="ref-body">
+        <span class="ref-tag">Buku Teks</span>
+        <p>Waidl, A., Usman, A., Asroni, A., Gazali, H., & Kholiluddin, T. (2021). <i>Pendidikan Pancasila untuk SMA/SMK/MA/MAK Kelas X</i>. Pusat Kurikulum dan Perbukuan, Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi.</p>
+      </div>
+    </div>
+    <div class="item">
+      <span class="idx">03</span>
+      <div class="ref-body">
+        <span class="ref-tag">Sumber Primer</span>
+        <p>Sekretariat Negara Republik Indonesia. (1995). <i>Risalah sidang BPUPKI dan PPKI</i>. Sekretariat Negara Republik Indonesia.</p>
+      </div>
+    </div>
+    <div class="item">
+      <span class="idx">04</span>
+      <div class="ref-body">
+        <span class="ref-tag">Buku</span>
+        <p>Kaelan. (2016). <i>Pendidikan Pancasila</i>. Paradigma.</p>
+      </div>
+    </div>
+    <div class="item">
+      <span class="idx">05</span>
+      <div class="ref-body">
+        <span class="ref-tag">Buku</span>
+        <p>Notonagoro. (1975). <i>Pancasila secara ilmiah populer</i>. Pantjuran Tudjuh.</p>
+      </div>
+    </div>
+    <div class="item">
+      <span class="idx">06</span>
+      <div class="ref-body">
+        <span class="ref-tag">Situs Institusi</span>
+        <p>Badan Pembinaan Ideologi Pancasila. (t.t.). <i>Materi edukasi sejarah perumusan Pancasila</i>. BPIP.</p>
+        <a class="ref-link" href="https://bpip.go.id" target="_blank" rel="noopener">Kunjungi bpip.go.id ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <p class="ref-note">Catatan: tautan hanya aktif bila perangkat sedang terhubung ke internet — modul ini tetap sepenuhnya bisa digunakan tanpa mengaksesnya.</p>
+</section>
+
+<!-- 11. PROFIL PENGEMBANG -->
+<section id="profil">
+  <div class="eyebrow">Tentang Modul</div>
+  <h2>Profil Pengembang</h2>
+  <div class="profile-card">
+    <div class="avatar-photo">
+      <img src="data:image/jpeg;base64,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mXlkCCCCCCCCCCCCCX7ymKS6Ql+RzHp7jOCCCCCCCCCCCCCVFXGGG+ijuK8MxnyACCCCCCCCCCC7PCiZgKDyqekwyMULjCZCCCCCCCC5sgJpUDByKmhJc9+6yKIW8S+CCCCCMgARNpsRVSy1lPfdAFHvQQLWzKCCCtDB4BFJplNhqy9oIEA0s4rcYTlxCC8Od8Bk9tpFdpZb8s84woYX8cuyIw9Czt0NxxjNJd15l1uhsQ+nv0wsUKhyfCttI0dpehVEs6MUmYMWzAwgFJZhZejOM40IENkzmcMyqiOCuaQLBwytBR7lN+8FCOGxYeyJBTGqQOiJtdyqJBBVq3LNGtyUus4iym1hXF9rCtgXytNNBsKwW9lFRsGQsuyNKtJW7HvD1fA099JY12sNgtc8+YKuWCkVZVTM9ROa49B51DFdnPJ//RwsSrmm/sHdqCCWOcx9x9pTVF+PEBaJEYObQnW14m9dJJFNRBJ1Rj97P/Uhfr0YcGxPeY5Y61tBNNV51tZP9Evz49aw4I0afP3HEZV+6Grd119pxnFatNtPZeNcASCLPLdCy2q+Pf3pxAx/H9P/AJ7+7DqC7Kh0/wD68MYtve95zwz33sb4N0Dja6Xcar+8OpIILKYwI/hDgFdwIn+gSE6m31qPcNp7LLL7yZ88hSxUzY10PT++6Ihz0GrSjDTySp/bKPwwxShVMPOvvib/AMmRgtCYo0STYNehH8wh+Ii0+8//xAAC/9oADAMBAAIAAwAAABD777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777776lrIET77777777777777777777776SsJ0+gPtMn7777777777777777777uGAunEI8YiML777777777777777776Hc8RFkzZjo6L777777777777777776JMXj5Zb+bo7L77777777777777777DBhG6zDRGWW4E77777777777777777vlj1QOkXzG3GjP7777777777777776htXp4pjkecvkLP7777777777777775loUKTETGsZ5dH37777777777777775BmtPyydhfMRSU77777777777777776Car8Vij9TLyl3n7777777777777776c8FEHCtRQFTWED7777777777777777zKF6hJAc1VjVtl7777777777777774O9AqRv5mUboUFpX77777777777777wjNuQe40OD4w8scBn77777777777778/WChpQIMhC9SVNhL7777777777776QysXNFTfdfJJmROv37777777777487sV8BZdNM/wAm+882dbm++++++++CuwhAXI+4zvKDyPRtYARRIoD+++++rdzCsqHr1WlhAP8A5qGnS0VXmi9vvvhV6eoBSBGPaI2LYGOUffXWkhLdjPvhVv8AyVGkQBZ2Pm1jjiABRVf2l7nvcn4K9bEsceyg0kXl0L2wSNjsTbhx7hZT5s0jAUOvzHASIwyJxCkSWKpelmmgqsLAJDTA01N6wChlpgaY7RHfktkm0nlwwilrs7GU42VkeX0sh60NZ8snX3/Nxj+51IxuAW4tknUdZ966DQkeHHH2ijUnGpeMzsj2SJ9pXCij0FmbKyAFUnEU53F6fJQdx/AosiWV0jf6e4YA31nX7WeA0B7mVyT6Bg4US+UILpoJQ203XkVVBnL+oSIRgJ7NuT8UYlG002lkm3umv0GPAWh4oCST/wDnILiTsxhxx1RlJQInyir98EWEV8ISAjbJSvPO2Cj5RhhRVr8LQ9D8tAZd8SeuXrbQFNaET3DZZz8S16+CXXiv49z4Whhxvsp2/bmant1HdIG7LMSqkxQyzv6+v2tN9PeqQ6WxBJ5CprQzH0DhmZGen2MHOC2++wm6mlJ11BWCwy4Z+58qskp0kwAEIM7QCaCxNNoNmZNCaWkRLuq1bxMYokqYie7V6BNcT5rVJx//xAAyEQABAwIFAwMDAwMFAAAAAAABAAIRAyEEEBIxQSBRYTBAcTIzgQUTIiNCkRRScIKx/9oACAECAQE/AP8AgRlGo/Ztu6bgx/c7/CGFo+Sv9LR7FOwbf7Xf5T6FRnEjuPbgEkACSVSwoaJfc9uAvAQTnsaLmE2qx+xzq4drxIsU5paSCIPtN7KhRFNsnc5veGhOD6jpJTJYZ4THyM61IVGzyNkZBg+zwtOXF52G2ZIAT3ajvZCOyMRsmktNj+CmOkDPFU4cHDY+zot002j85EgBVHlxgbJrBZQosnsTHwYQOWIZqpO7i/smiXAd0ETZVXwPlNuhmU4Kk6R5yIkHsiCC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" alt="Foto Wahyuni Pua Aru">
+    </div>
+    <div>
+      <h3>Wahyuni Pua Aru</h3>
+      <div class="role">Pengembang Media Pembelajaran · Pendidikan Pancasila & PPKn</div>
+      <ul class="profile-points">
+        <li>Menyusun modul interaktif untuk jenjang SMA, Kurikulum Merdeka.</li>
+        <li>Fokus pada Pendidikan Pancasila dan PPKn, Fase E dan Fase F.</li>
+        <li>Menggabungkan materi, aktivitas, dan kuis dalam satu paket offline.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>Media Pembelajaran Interaktif (MPI) · Sidang Gagasan tentang Dasar Negara · Disusun untuk pembelajaran Pendidikan Pancasila SMA</footer>
+
+<script>
+  // ===== DATA REKAP BERSAMA (menuju Panel Evaluasi) =====
+  const rekap = { matching:0, isian:0, studikasus:0 };
+  function updateRekap(){
+    document.getElementById('recap-1').textContent = rekap.matching+' / 3';
+    document.getElementById('recap-2').textContent = rekap.isian+' / 3';
+    document.getElementById('recap-3').textContent = rekap.studikasus+' / 1';
+    const total = rekap.matching+rekap.isian+rekap.studikasus;
+    document.getElementById('recap-total').textContent = total+' / 7';
+    document.getElementById('eval-aktivitas').textContent = total+' / 7';
+  }
+
+  // ===== MATERI: flip cards =====
+  document.querySelectorAll('.kursi').forEach(k=>{
+    k.addEventListener('click', ()=> k.classList.toggle('flip'));
+  });
+
+  // ===== AKTIVITAS: matching =====
+  const pairs = [
+    {id:'yamin', tokoh:'Mohammad Yamin', gagasan:'Peri Kebangsaan, Peri Kemanusiaan, Peri Ketuhanan, Peri Kerakyatan, Kesejahteraan Rakyat'},
+    {id:'soepomo', tokoh:'Soepomo', gagasan:'Teori negara integralistik: Persatuan, Kekeluargaan, Keseimbangan lahir batin, Musyawarah, Keadilan rakyat'},
+    {id:'soekarno', tokoh:'Soekarno', gagasan:'Pancasila: Kebangsaan, Internasionalisme, Mufakat, Kesejahteraan Sosial, Ketuhanan Yang Maha Esa'}
+  ];
+  function shuffle(arr){return arr.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);}
+  const leftEl = document.getElementById('match-left');
+  const rightEl = document.getElementById('match-right');
+  const statusEl = document.getElementById('match-status');
+  let selectedTokoh = null;
+  let solved = 0;
+
+  pairs.forEach(p=>{
+    const b = document.createElement('button');
+    b.className='chip'; b.textContent=p.tokoh; b.dataset.id=p.id;
+    b.addEventListener('click', ()=>{
+      if(b.classList.contains('done')) return;
+      document.querySelectorAll('#match-left .chip').forEach(c=>c.classList.remove('selected'));
+      b.classList.add('selected');
+      selectedTokoh = p.id;
+    });
+    leftEl.appendChild(b);
+  });
+
+  shuffle(pairs).forEach(p=>{
+    const b = document.createElement('button');
+    b.className='chip'; b.textContent=p.gagasan; b.dataset.id=p.id;
+    b.addEventListener('click', ()=>{
+      if(!selectedTokoh || b.classList.contains('done')) return;
+      if(selectedTokoh === p.id){
+        b.classList.add('correct','done');
+        document.querySelector('#match-left .chip[data-id="'+selectedTokoh+'"]').classList.add('correct','done');
+        solved++;
+        rekap.matching = solved;
+        updateRekap();
+        statusEl.textContent = 'Skor: '+solved+' / 3 pasangan benar' + (solved===3 ? ' — semua pasangan tepat! 🎉' : '');
+      } else {
+        b.classList.add('wrong');
+        setTimeout(()=>b.classList.remove('wrong'),500);
+      }
+      document.querySelectorAll('#match-left .chip').forEach(c=>c.classList.remove('selected'));
+      selectedTokoh = null;
+    });
+    rightEl.appendChild(b);
+  });
+
+  // ===== AKTIVITAS: isian singkat =====
+  document.getElementById('isian-check').addEventListener('click', ()=>{
+    let benar = 0;
+    document.querySelectorAll('.isian-row').forEach(row=>{
+      const accepted = row.dataset.answer.toLowerCase().split('|');
+      const input = row.querySelector('.isian-input');
+      const val = input.value.trim().toLowerCase();
+      const fb = row.querySelector('.isian-fb');
+      row.classList.remove('correct','wrong');
+      if(accepted.includes(val) && val !== ''){
+        row.classList.add('correct'); fb.textContent='✓ Benar'; benar++;
+      } else {
+        row.classList.add('wrong'); fb.textContent='✗ Coba lagi — jawaban: '+row.dataset.answer.split('|')[0];
+      }
+    });
+    rekap.isian = benar;
+    updateRekap();
+    document.getElementById('isian-status').textContent = 'Skor: '+benar+' / 3 benar';
+  });
+
+  // ===== AKTIVITAS: studi kasus =====
+  let caseAnswered = false;
+  document.querySelectorAll('.case-opt').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      if(caseAnswered) return;
+      caseAnswered = true;
+      const correct = btn.dataset.correct === 'true';
+      document.querySelectorAll('.case-opt').forEach(o=>{
+        if(o.dataset.correct==='true') o.classList.add('correct');
+        else if(o===btn) o.classList.add('wrong');
+      });
+      const fb = document.getElementById('case-fb');
+      fb.classList.add('show', correct ? 'ok' : 'no');
+      fb.textContent = correct
+        ? '✓ Tepat! Dasar negara memang dirumuskan lewat musyawarah bersama, bukan oleh satu orang saja.'
+        : '✗ Belum tepat. Ingat kembali: dasar negara dirumuskan lewat sidang dan musyawarah bersama, lalu disepakati oleh Panitia Sembilan.';
+      rekap.studikasus = correct ? 1 : 0;
+      updateRekap();
+    });
+  });
+
+  // ===== KUIS =====
+  const quiz = [
+    {q:'Tanggal berapa Soekarno menyampaikan pidato yang memuat istilah "Pancasila"?', opts:['29 Mei 1945','31 Mei 1945','1 Juni 1945','22 Juni 1945'], a:2},
+    {q:'Gagasan "negara integralistik" disampaikan oleh...', opts:['Mohammad Yamin','Soepomo','Soekarno','Ahmad Soebardjo'], a:1},
+    {q:'Piagam Jakarta dirumuskan oleh panitia yang disebut...', opts:['Panitia Sembilan','BPUPKI Pleno','PPKI','Panitia Kecil'], a:0},
+    {q:'Perubahan rumusan sila pertama pada 18 Agustus 1945 dilakukan oleh...', opts:['BPUPKI','Panitia Sembilan','PPKI','Soekarno seorang diri'], a:2},
+    {q:'Manakah yang BUKAN bagian dari gagasan Mohammad Yamin secara lisan?', opts:['Peri Kebangsaan','Peri Ketuhanan','Keseimbangan lahir batin','Kesejahteraan Rakyat'], a:2}
+  ];
+  let qi = 0, score = 0, answered = [];
+  const qWrap = document.getElementById('quiz-questions');
+  const dotsWrap = document.getElementById('quiz-dots');
+  const nextBtn = document.getElementById('quiz-next');
+
+  function buildQuiz(){
+    qWrap.innerHTML=''; dotsWrap.innerHTML='';
+    quiz.forEach((item,i)=>{
+      const d = document.createElement('div'); d.className='q'+(i===0?' active':''); d.dataset.i=i;
+      d.innerHTML = '<div class="qno">Soal '+(i+1)+' dari '+quiz.length+'</div><h3>'+item.q+'</h3>';
+      item.opts.forEach((opt,oi)=>{
+        const b = document.createElement('button'); b.className='opt'; b.textContent=opt;
+        b.addEventListener('click', ()=>selectAnswer(i,oi,b));
+        d.appendChild(b);
+      });
+      qWrap.appendChild(d);
+      const dot = document.createElement('span'); if(i===0) dot.classList.add('on');
+      dotsWrap.appendChild(dot);
+    });
+  }
+  function selectAnswer(i,oi,btn){
+    if(answered[i] !== undefined) return;
+    answered[i]=oi;
+    const opts = btn.parentElement.querySelectorAll('.opt');
+    opts.forEach((o,idx)=>{
+      if(idx===quiz[i].a) o.classList.add('correct');
+      else if(idx===oi) o.classList.add('wrong');
+    });
+    if(oi===quiz[i].a) score++;
+    nextBtn.disabled=false;
+  }
+  nextBtn.addEventListener('click', ()=>{
+    if(qi < quiz.length-1){
+      document.querySelector('.q[data-i="'+qi+'"]').classList.remove('active');
+      qi++;
+      document.querySelector('.q[data-i="'+qi+'"]').classList.add('active');
+      dotsWrap.children[qi].classList.add('on');
+      nextBtn.disabled = answered[qi]===undefined;
+      nextBtn.textContent = qi===quiz.length-1 ? 'Lihat Skor →' : 'Berikutnya →';
+    } else {
+      showResult();
+    }
+  });
+  function getPredikat(total, max){
+    if(total>=11) return {grade:'A', label:'Sangat Baik', lulus:true};
+    if(total>=9) return {grade:'B', label:'Baik', lulus:true};
+    if(total>=7) return {grade:'C', label:'Cukup', lulus:true};
+    return {grade:'D', label:'Perlu Bimbingan', lulus:false};
+  }
+  const BULAN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  function tanggalIndonesia(){
+    const d = new Date();
+    return d.getDate()+' '+BULAN[d.getMonth()]+' '+d.getFullYear();
+  }
+  function showResult(){
+    document.getElementById('quiz-nav').style.display='none';
+    qWrap.style.display='none';
+    const res = document.getElementById('quiz-result'); res.style.display='block';
+    document.getElementById('quiz-score').textContent = score+'/'+quiz.length;
+    const fb = document.getElementById('quiz-feedback');
+    fb.textContent = score===quiz.length ? 'Luar biasa! Adik-adik memahami sidang BPUPKI dengan sangat baik.' :
+      score>=3 ? 'Bagus! Coba baca ulang bagian Materi untuk soal yang masih keliru.' :
+      'Yuk buka lagi bagian Materi, lalu coba kuis ini sekali lagi.';
+    const aktivitasTotal = rekap.matching+rekap.isian+rekap.studikasus;
+    const finalTotal = aktivitasTotal+score;
+    const finalMax = 7+quiz.length;
+    document.getElementById('eval-aktivitas').textContent = aktivitasTotal+' / 7';
+    document.getElementById('eval-kuis').textContent = score+' / '+quiz.length;
+    document.getElementById('eval-final').textContent = finalTotal+' / '+finalMax;
+
+    const p = getPredikat(finalTotal, finalMax);
+    const badge = document.getElementById('predikat-badge');
+    badge.textContent = p.grade;
+    document.getElementById('predikat-desc').textContent =
+      p.grade+' — '+p.label+(p.lulus ? ' · memenuhi KKM, sertifikat dapat dicetak.' : ' · belum memenuhi KKM (skor ≥ 7/12), ulangi dulu ya.');
+
+    const certForm = document.getElementById('cert-form');
+    const certBtn = document.getElementById('cert-btn');
+    const certMsg = document.getElementById('cert-msg');
+    if(p.lulus){
+      certForm.style.display='block';
+      certBtn.disabled=false;
+      certMsg.textContent='';
+      certBtn.onclick = ()=>{
+        const nama = document.getElementById('siswa-nama').value.trim();
+        if(!nama){
+          certMsg.textContent='Isi nama lengkap dulu sebelum mencetak sertifikat.';
+          certMsg.className='cert-msg no';
+          return;
+        }
+        document.getElementById('cert-name').textContent = nama;
+        document.getElementById('cert-score').textContent = finalTotal+' / '+finalMax;
+        document.getElementById('cert-predikat').textContent = p.grade+' ('+p.label+')';
+        document.getElementById('cert-date').textContent = 'Diterbitkan: '+tanggalIndonesia();
+        certMsg.textContent='✓ Sertifikat siap — jendela cetak akan terbuka.';
+        certMsg.className='cert-msg ok';
+        setTimeout(()=>window.print(), 200);
+      };
+    } else {
+      certForm.style.display='block';
+      certBtn.disabled=true;
+      certMsg.textContent='Skor belum memenuhi KKM (≥ 7/12). Klik "Ulangi Kuis" untuk mencoba lagi.';
+      certMsg.className='cert-msg no';
+    }
+    updateRefleksiSummary(aktivitasTotal, score, finalTotal, finalMax, p);
+  }
+  function restartQuiz(){
+    qi=0; score=0; answered=[];
+    document.getElementById('quiz-result').style.display='none';
+    document.getElementById('quiz-nav').style.display='flex';
+    qWrap.style.display='block';
+    nextBtn.disabled=true; nextBtn.textContent='Berikutnya →';
+    buildQuiz();
+  }
+  buildQuiz();
+
+  // ===== REFLEKSI: ringkasan otomatis & tindak lanjut =====
+  function updateRefleksiSummary(aktivitasTotal, kuisScore, finalTotal, finalMax, p){
+    document.getElementById('summary-empty').style.display='none';
+    document.getElementById('summary-filled').classList.add('show');
+    document.getElementById('sum-aktivitas').textContent = aktivitasTotal+' / 7';
+    document.getElementById('sum-kuis').textContent = kuisScore+' / 5';
+    document.getElementById('sum-final').textContent = finalTotal+' / '+finalMax;
+    document.getElementById('sum-predikat').textContent = p.grade+' — '+p.label;
+
+    const comments = {
+      A:'Kamu benar-benar menguasai materi ini — keren, pertahankan ya! 🎉',
+      B:'Pemahamanmu sudah baik. Tinggal sedikit pemantapan di beberapa bagian.',
+      C:'Kamu sudah memahami sebagian besar materi. Yuk perkuat bagian yang masih terasa kurang pas.',
+      D:'Belum apa-apa — ini bagian biasa dari proses belajar. Yuk pelajari lagi pelan-pelan, kamu pasti bisa. 💪'
+    };
+    document.getElementById('summary-comment').textContent = comments[p.grade];
+
+    const tlLead = document.getElementById('tl-lead');
+    const tlList = document.getElementById('tl-list');
+    tlList.innerHTML='';
+    let items = [];
+    if(p.grade==='A' || p.grade==='B'){
+      tlLead.textContent = 'Hasil belajarmu sudah kuat. Ini beberapa ide pengayaan kalau kamu ingin menjelajah lebih jauh:';
+      items = [
+        'Telusuri isi Pembukaan UUD 1945 alinea ke-4 dan temukan letak kelima sila.',
+        'Diskusikan dengan teman: nilai gotong royong apa yang masih terlihat di sekitarmu?',
+        'Cari tahu lebih banyak tentang anggota BPUPKI lain yang belum dibahas di modul ini.'
+      ];
+    } else if(p.grade==='C'){
+      tlLead.textContent = 'Kamu sudah di jalur yang benar. Sedikit penguatan berikut akan sangat membantu:';
+      items = [
+        'Buka ulang sub-topik 5.3 dan 5.4 pada bagian Materi.',
+        'Coba kerjakan ulang Aktivitas Tingkat 2 dan Tingkat 3.',
+        'Setelah itu, tidak ada salahnya mencoba lagi Kuis untuk melihat perkembangan.'
+      ];
+    } else {
+      tlLead.textContent = 'Tidak masalah — ini kesempatan baik untuk belajar lagi dengan pelan-pelan. Coba mulai dari sini:';
+      items = [
+        'Baca ulang bagian Materi mulai dari sub-topik 5.1, urut sampai 5.5.',
+        'Ulangi ketiga tingkat Aktivitas satu per satu.',
+        'Tonton kembali video ringkasan sidang BPUPKI sebelum mencoba Kuis lagi.'
+      ];
+    }
+    items.forEach(t=>{ const li=document.createElement('li'); li.textContent=t; tlList.appendChild(li); });
+  }
+
+  // ===== REFLEKSI =====
+  document.getElementById('reflect-save').addEventListener('click', ()=>{
+    const msg = document.getElementById('reflect-msg');
+    msg.style.display='block';
+    setTimeout(()=>msg.style.display='none', 3000);
+  });
+</script>
+</body>
+</html>
